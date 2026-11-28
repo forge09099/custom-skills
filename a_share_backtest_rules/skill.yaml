@@ -1,0 +1,24 @@
+name: a_share_backtest_rules
+title: A-Share Backtest Market Rules
+description: Gate any A-share backtest or event-label build on the market rules that decide whether its trades and labels are legal, before you run it.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - user message 2026-11-19T01:36:14
+  - user message 2026-11-19T01:39:18
+  - assistant message 2026-11-19T01:58:47
+  - assistant message 79fa74eb
+  - MEMORY.md P27 clean rerun entry
+  - skill_search 2026-11-19 no quant backtest skill
+  measurement:
+    proxy_metric_id: ashare_backtest_rule_violations
+    success_criterion: No A-share backtest or label build in the window ships with a same-day buy-sell leg, a pre-P27 threshold function, or raw-close price features, and every build records its rule version and threshold self-check.
+    window_days: 30
+  needs_review: false
+  rationale: 'WHAT: P24 and P25 backtests assumed same-day selling in a T+1 market until the user caught it, and the P15 intraday leg carried the same flaw. P26 then found three threshold errors in one audit: ST checked before board so ChiNext and STAR ST stocks got 4.9 percent instead of the statutory 20 percent, the ChiNext 2020-08-24 reform breakpoint was unhandled so 3,501 true limit ups were missed, and the main-board ST 2026-07-06 switch was unhandled so post-breakpoint limit ups were 28 percent false. Ex-rights raw-close jumps distorted price features as well. WHY: no skill covers A-share market rules, confirmed by skill_search on 2026-11-19, and MEMORY.md carries only the T+1 one-liner while the breakpoints and adjusted-close rules live only in project files a fresh session may never read. A discoverable checklist skill gates the build before compute is spent. The P27 clean rerun verified the corrected rules with zero mis-detections and a new baseline, so the checklist encodes verified corrections. Checked and not proposed: CPU offload routing is already in MEMORY.md preferences and instabox_cli alternatives, the ladder-watch cron failure was a single transient followed by success, the handoff-suppression candidates are system-prompt scope with zero subagent turns in the window, and the 44 tool failures carry no error detail beyond tool and call id.'
+  review_after: 2026-12-19T02:26:01.434318+00:00
+  reviewed_at: 2026-11-19T02:26:01.434318+00:00
+  run_id: sirun_dd29a43867c949b7b85111165465bdb0

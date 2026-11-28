@@ -1,0 +1,5 @@
+name: "lightpanda_browser"
+title: "Lightpanda Headless Browser"
+description: "Fetch, extract and automate web pages with the Lightpanda headless browser through its CLI, CDP, WebDriver, MCP and agent interfaces, and use it when a page needs JavaScript but a full Chromium is too heavy or too slow."
+category: "Work and knowledge"
+include_in_prompt: true

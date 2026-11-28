@@ -1,0 +1,20 @@
+name: recovered_skill_notes
+title: Recovered skill notes
+description: Local skill notes preserved from the previous layout and awaiting review.
+category: Learning and customization
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: retired
+  evidence_handles:
+  - /home/hatch/workspace/custom-skills/recovered-skill-notes/SKILL.md
+  - /home/hatch/workspace/custom-skills/recovered-skill-notes/references/
+  measurement:
+    proxy_metric_id: active_learned_skill_count
+    success_criterion: Active learned skill count drops by one and no downstream session references or misses guidance from the retired note, which held no method content.
+    window_days: 14
+  needs_review: false
+  rationale: The run woke partly on recovered_notes_await_review. I read all 12 files under /home/hatch/workspace/custom-skills/recovered-skill-notes/references/ plus the SKILL.md body. Every reference is identical old-layout boilerplate ('No skill/tool surface changed in this run' across sirun records from 2026-09-20 to 2026-10-07) with zero reusable method content. There is nothing to publish, move into another document, or correct, and keeping it would leave an empty placeholder in discovery. Retire at its inventory revision.
+  review_after: 2026-11-03T17:28:42.599159+00:00
+  reviewed_at: 2026-10-20T17:28:42.599159+00:00
+  run_id: sirun_094ec4ce8c1049f0aa4a30b78544837c

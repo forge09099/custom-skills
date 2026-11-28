@@ -1,0 +1,27 @@
+name: vps_deal_speed_check
+title: Check a VPS deal by measured speed
+description: Report a VPS deal only with speed measured from G98 through the vendor official Looking Glass, so no deal reaches the user on a forum IP alone.
+category: Shopping
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message b68794ef
+  - assistant-msg-d0a0fa68
+  - assistant-msg-fc7fbf75
+  - assistant-msg-72b24344
+  - assistant-msg-1bce84b1
+  - assistant-msg-c6263be1
+  - ~/MEMORY.md
+  - message 88b87578
+  - messages ea76e3af
+  measurement:
+    proxy_metric_id: vps_deal_speed_measurement_rate
+    success_criterion: Every VPS deal report in the window that names an in-stock good-value deal carries G98 measured latency, packet loss and download speed from the vendor official Looking Glass, or states the measurement failed and withholds the numbers, with zero deals reported from a forum IP alone.
+    window_days: 14
+  needs_review: false
+  rationale: 'The user rebuked unmeasured deal reports twice in the window (2026-11-27 23:26 and 2026-11-28 07:26) and the rule now lives only in MEMORY.md, so it is not discoverable as a working method. After the rebuke the agent measured FireVPS, SoftShellWeb, OrangeVPS, TNAHosting, Linveo and D4 Networks from G98 through official Looking Glass pages and recorded real latency, loss and download figures, while the earlier ShockHosting report had gone out without speed. No existing skill covers this method: skill_search for VPS deal speed measurement returned no match, and the LET index-only scanning correction and the install-the-missing-tool correction (G98 iperf3) are part of the same workflow. Consolidation was reviewed and rejected: the 10 active learned skills are the ponytail command family, which are distinct one-shot triggers rather than duplicates, plus four unrelated domain skills, so no merge is warranted before adding this one. The GitLab 401 connector failure was checked and needs no proposal because custom.gitlab-dsdq already documents the structural blocker and the do-not-ask-the-user-to-re-enter instruction. The long-lived collector watchdog skill is still inside its measurement window to 2026-12-27 and is not re-proposed.'
+  review_after: 2026-12-12T02:12:01.793653+00:00
+  reviewed_at: 2026-11-28T02:12:01.793653+00:00
+  run_id: sirun_3ba99724c9d74ad0bb257318f45fb81f

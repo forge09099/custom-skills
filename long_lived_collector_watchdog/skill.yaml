@@ -1,0 +1,20 @@
+name: long_lived_collector_watchdog
+title: Long-Lived Collector Watchdog
+description: Keep a long-lived collector alive by launching it detached, checking its liveness on a schedule, and restarting it when it dies silently.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: collector_silent_death_gaps
+    success_criterion: Every long-lived collector launched in the window has a periodic liveness check, and any silent death is detected and restarted within one check interval with the gap recorded.
+    window_days: 30
+  rationale: The P70 collector died silently twice on 2026-11-27, within 19 minutes of the 09:12 cron launch and again about one hour after a setsid restart, with no log error, losing the auction plus about one hour until a manual restart at 11:44. P50 also lost a full day on 2026-11-24. Setsid plus a 60 second check guards only the session end, and no skill covers a periodic liveness check and restart. The skill makes the check a separate scheduled job that reads the process and the newest output timestamp.
+  evidence_handles:
+  - ~/AGENTS.md
+  - ~/MEMORY.md
+  needs_review: false
+  review_after: 2026-12-27T03:36:31.863081+00:00
+  reviewed_at: 2026-11-27T03:36:31.863081+00:00
+  run_id: sirun_b7a7670f09e246c1a020a6d90b7eb9bb

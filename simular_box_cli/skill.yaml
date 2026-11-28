@@ -1,0 +1,5 @@
+name: simular_box_cli
+title: Simular Box CLI
+description: Operate the user's Simular Box cloud computer from a local terminal with the official @simular-ai/box CLI, covering sign-in state, wake and sleep, wake schedules, running commands, offloading coding work and connecting local AI apps.
+category: Work and knowledge
+include_in_prompt: false

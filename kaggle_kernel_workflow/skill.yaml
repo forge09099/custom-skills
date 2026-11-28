@@ -1,0 +1,22 @@
+name: kaggle_kernel_workflow
+title: Kaggle Kernel Workflow
+description: Run Kaggle kernels without wasting GPU time or losing outputs by reusing the same kernel, checking GPU use early, and archiving outputs before a new version.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: kaggle_kernel_wasted_runs
+    success_criterion: No Kaggle kernel run in the window creates a new kernel for the same task, pushes a new version without archived prior outputs, or runs a long job after a smoke run showed no GPU use.
+    window_days: 30
+  rationale: 'Repeated Kaggle work wasted GPU time and lost outputs: Rex v2 lost about 35 minutes to a failed CUDA configure, WeVisOne v4 spent about 28 minutes on a CPU build with zero GPU use after misjudging a working prebuilt binary, and an XL push onto the v5 kernel replaced the v5 GGUF output. No skill covers this workflow, the connector doc omits the --internet and --id flags, and the reuse rule lives only in AGENTS.md. The skill gates each push on same-kernel reuse, pre-push archiving, config audit and a GPU smoke run.'
+  evidence_handles:
+  - ~/AGENTS.md
+  - ~/MEMORY.md
+  - ~/workspace/custom-connectors/custom.kaggle/bin/kaggle_api.py
+  - ~/workspace/custom-connectors/custom.kaggle/CONNECTOR.md
+  needs_review: false
+  review_after: 2026-12-27T03:36:31.863081+00:00
+  reviewed_at: 2026-11-27T03:36:31.863081+00:00
+  run_id: sirun_b7a7670f09e246c1a020a6d90b7eb9bb

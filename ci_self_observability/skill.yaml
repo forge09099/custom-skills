@@ -1,0 +1,24 @@
+name: ci_self_observability
+title: Self-observing CI workflows
+description: Design GitHub Actions workflows that publish their own failure logs and reports, for use when creating or fixing unattended CI runs the agent cannot watch from its side.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - run 42820477251
+  - run 42830162831
+  - assistant message 889f0a5e
+  - assistant message e09599fb
+  - user message 22908358
+  - custom skill ci_self_observability inventory revision d086699a3e53d491f1c2f63ada3bf6e9397e66716de6df4d23641a7cf6fcec95
+  measurement:
+    proxy_metric_id: ci_visibility_reruns
+    success_criterion: No new session sets a GitHub Actions secret under a guessed name before checking the workflow file for the exact secrets names, and no repeat of a signing failure caused by a misspelled secret name.
+    window_days: 30
+  needs_review: false
+  rationale: 'WHAT: On 2026-11-10 the HGHub mirror release run 42820477251 failed at Android signing in 0s because the agent set ANDROID_KEY_STORE_PASSWORD while the workflow references ANDROID_KEYSTORE_PASSWORD, and a manual run produced artifacts only while the Publish step runs on a tag push (assistant message 889f0a5e; run 42830162831 went green after the tag push). WHY: the managed ci_self_observability skill as read on 2026-11-11 covers redacted secret expressions only as diagnostic ordering for registry login failures, and AGENTS.md covers the write-time redaction fix, but neither tells a session to list the exact secrets.* names and on: triggers from the workflow file before the first run. Adding that preflight read as a fourth method section addresses the exact failure mode without duplicating the redaction guidance. Checked and not proposed: the Kaggle v6 resumable upload lesson is already embodied in bin/kaggle_api.py (token checkpointing plus a 180s pacing pause every 25 files, added 2026-11-10), the Timestral v3 CUDA tensor to np.asarray error was a one-line in-session fix with no recurrence, the 96 tool failures carry no error detail beyond tool and call id, and the deterministic memory/shopping handoff-suppression candidates are loop artefacts with no raw run supporting a skill fix.'
+  review_after: 2026-12-11T02:10:48.781446+00:00
+  reviewed_at: 2026-11-11T02:10:48.781446+00:00
+  run_id: sirun_721a2416b3b948cfb3c5ea92398014dc

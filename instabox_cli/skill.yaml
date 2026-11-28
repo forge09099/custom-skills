@@ -1,0 +1,5 @@
+name: instabox_cli
+title: InstaBox CLI and SDKs
+description: Operate the user's InstaBox free machine locally through the registered API connector, the official instabox CLI, the TypeScript or Python SDKs, or the hosted MCP server, and choose the right route for compute offload work.
+category: Work and knowledge
+include_in_prompt: false
